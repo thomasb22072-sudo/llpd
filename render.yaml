@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cjs-landscaping-backend
+    env: python
+    plan: free
+    repo: https://github.com/REPLACE_WITH_YOUR_USERNAME/cjs-landscaping-backend
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_NAME
+        sync: false
+    healthCheckPath: /
